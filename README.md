@@ -24,6 +24,6 @@
 |[luci-app-fakesip](https://github.com/killadm/luci-app-fakesip)|killadm|FakeSIP LuCI + core|single|20260730|
 |[luci-app-bandix](https://github.com/timsaya/luci-app-bandix)|timsaya|bandix|single|20261027|
 |[openwrt-bandix](https://github.com/timsaya/openwrt-bandix)|timsaya|bandix 依赖|single|20261128|
-|[openwrt-daede](https://github.com/kankankankankankan/openwrt-daede)|kenzok8|dae/daed eBPF 透明代理 + LuCI 管理|single|20261201|
+|[openwrt-daede](https://github.com/kankankankankankan/openwrt-daede)|kenzok8|dae/daed eBPF 透明代理 + LuCI 管理|single|20261207|
 |[luci-theme-aurora](https://github.com/eamonxg/luci-theme-aurora)|eamonxg|Aurora 现代 LuCI 主题|single|20261104|
 |[golang](https://github.com/sbwml/packages_lang_golang)|sbwml|golang(geodata、xray 等依赖高版本 go)|single|20261111|
