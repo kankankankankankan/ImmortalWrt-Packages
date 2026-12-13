@@ -7,6 +7,21 @@ import sys
 # pip3 install GitPython
 from git import Repo
 
+BANDIX_PACKAGES = {
+    'luci-app-bandix',
+    'openwrt-bandix',
+    'luci-app-bandix-plus',
+    'openwrt-bandix-plus',
+}
+BANDIX_CORE_FALLBACKS = {
+    'openwrt-bandix': ('RUST_BANDIX_VERSION', 'e9173f102306a447764b65a2a621bccd524c8c00'),
+    'openwrt-bandix-plus': ('RUST_BANDIX_PLUS_VERSION', 'fba9704300f2900451e00a1645e11b1f179204b8'),
+}
+LOCAL_GUIDANCE_FILES = {
+    'agents.md', 'claude.md', 'gemini.md', '.cursorrules', 'copilot-instructions.md',
+}
+LOCAL_GUIDANCE_DIRS = {'.agents', '.claude', '.codex', '.cursor'}
+
 class PACKAGE(object):
     def __init__(self, l):
         self.name = l[0][l[0].find('[') + 1 : l[0].find(']')]
@@ -30,6 +45,21 @@ class PACKAGE(object):
             if os.path.exists(path):
                 shutil.rmtree(path)
             repository = Repo.clone_from(repo, path)
+            if self.name in BANDIX_CORE_FALLBACKS:
+                binary_version, fallback_commit = BANDIX_CORE_FALLBACKS[self.name]
+                makefile = os.path.join(path, self.name, 'Makefile')
+                with open(makefile, encoding='utf-8') as source:
+                    versions = re.findall(
+                        rf'^(?:PKG_VERSION|{binary_version}):=(\S+)$',
+                        source.read(),
+                        re.MULTILINE,
+                    )
+                if (
+                    len(versions) != 2
+                    or versions[0] != versions[1]
+                    or not re.fullmatch(r'[0-9]+(?:\.[0-9]+){2}', versions[0])
+                ):
+                    repository.git.checkout(fallback_commit)
             #if repo.find("5G-Modem-Support") > 0:
             #    repository.git.checkout("819f697")
             log = repository.git.log(date='format:%Y%m%d', max_count=1)
@@ -37,6 +67,8 @@ class PACKAGE(object):
             commint_date = gitlog(log)
             return commint_date
         except Exception as e:
+            if self.name in BANDIX_PACKAGES:
+                raise
             print("%s.%s: %s" % (self.__class__.__name__, sys._getframe().f_code.co_name, e))
             return None
 
@@ -60,7 +92,14 @@ class PACKAGE(object):
         
         self.date = self.__Download(self.repo, tmp)
         dirList = []
-        if self.type == 'multi':
+        if self.type == 'multi' and self.name in BANDIX_PACKAGES:
+            package_dir = os.path.join(tmp, self.name)
+            makefile = os.path.join(package_dir, 'Makefile')
+            if not os.path.isfile(makefile):
+                raise FileNotFoundError(makefile)
+            shutil.copy2(os.path.join(tmp, 'LICENSE'), package_dir)
+            dirList.append(package_dir)
+        elif self.type == 'multi':
             if self.name == 'luci-app-store': # 特殊处理
                 tmp += '/luci'
             dirList = self.__ListDir(tmp)
@@ -69,6 +108,18 @@ class PACKAGE(object):
             dirList.append(tmp)
         
         for dir in dirList:
+            for directory, subdirs, filenames in os.walk(dir):
+                for subdir in subdirs[:]:
+                    if subdir.lower() in LOCAL_GUIDANCE_DIRS:
+                        guidance = os.path.join(directory, subdir)
+                        if os.path.islink(guidance):
+                            os.unlink(guidance)
+                        else:
+                            shutil.rmtree(guidance)
+                        subdirs.remove(subdir)
+                for filename in filenames:
+                    if filename.lower() in LOCAL_GUIDANCE_FILES:
+                        os.unlink(os.path.join(directory, filename))
             package = path + dir[dir.rfind('/'):]
             if os.path.exists(package):
                 shutil.rmtree(package)
@@ -97,6 +148,7 @@ def CreatReadme(fileName, packageList):
         f.write("# ImmortalWrt-Packages\n")
         f.write("常用 ImmortalWrt 软件包收集\n")
         f.write("\n")
+        f.write("包类型按同步目录划分。`single` 保留仓库目录，`multi` 提取包子目录。\n\n")
         f.write("|软件|作者|功能|包类型|更新日期|\n")
         f.write("|:-|:-|:-|:-|:-|\n")
         for package in packageList:

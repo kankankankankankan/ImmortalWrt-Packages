@@ -1,6 +1,8 @@
 # ImmortalWrt-Packages
 常用 ImmortalWrt 软件包收集
 
+包类型按同步目录划分。`single` 保留仓库目录，`multi` 提取包子目录。
+
 |软件|作者|功能|包类型|更新日期|
 |:-|:-|:-|:-|:-|
 |[luci-app-adguardhome](https://github.com/rufengsuixing/luci-app-adguardhome)|rufengsuixing|adguardhome|single|20200113|
@@ -22,8 +24,10 @@
 |[luci-app-momo](https://github.com/nikkinikki-org/OpenWrt-momo)|nikki-org|momo singbox插件|single|20261209|
 |[luci-app-fakehttp](https://github.com/killadm/luci-app-fakehttp)|killadm|FakeHTTP LuCI + core|single|20260728|
 |[luci-app-fakesip](https://github.com/killadm/luci-app-fakesip)|killadm|FakeSIP LuCI + core|single|20260730|
-|[luci-app-bandix](https://github.com/timsaya/luci-app-bandix)|timsaya|bandix|single|20261027|
-|[openwrt-bandix](https://github.com/timsaya/openwrt-bandix)|timsaya|bandix 依赖|single|20261211|
+|[luci-app-bandix](https://github.com/timsaya/luci-app-bandix)|timsaya|Bandix 单网口流量监控|multi|20261027|
+|[openwrt-bandix](https://github.com/timsaya/openwrt-bandix)|timsaya|Bandix 单网口核心，版本无效时同步已验证的上游提交|multi|20261128|
+|[luci-app-bandix-plus](https://github.com/timsaya/luci-app-bandix-plus)|timsaya|Bandix Plus 多网口流量监控|multi|20261021|
+|[openwrt-bandix-plus](https://github.com/timsaya/openwrt-bandix-plus)|timsaya|Bandix Plus 多网口核心|multi|20261021|
 |[openwrt-daede](https://github.com/kankankankankankan/openwrt-daede)|kenzok8|dae/daed eBPF 透明代理 + LuCI 管理|single|20261212|
 |[luci-theme-aurora](https://github.com/eamonxg/luci-theme-aurora)|eamonxg|Aurora 现代 LuCI 主题|single|20261209|
 |[golang](https://github.com/sbwml/packages_lang_golang)|sbwml|golang(geodata、xray 等依赖高版本 go)|single|20261209|
