@@ -25,7 +25,7 @@
 |[luci-app-fakehttp](https://github.com/killadm/luci-app-fakehttp)|killadm|FakeHTTP LuCI + core|single|20260728|
 |[luci-app-fakesip](https://github.com/killadm/luci-app-fakesip)|killadm|FakeSIP LuCI + core|single|20260730|
 |[luci-app-bandix](https://github.com/timsaya/luci-app-bandix)|timsaya|Bandix 单网口流量监控|multi|20261027|
-|[openwrt-bandix](https://github.com/timsaya/openwrt-bandix)|timsaya|Bandix 单网口核心，版本无效时同步已验证的上游提交|multi|20261128|
+|[openwrt-bandix](https://github.com/timsaya/openwrt-bandix)|timsaya|Bandix 单网口核心，版本无效时同步已验证的上游提交|multi|20261214|
 |[luci-app-bandix-plus](https://github.com/timsaya/luci-app-bandix-plus)|timsaya|Bandix Plus 多网口流量监控|multi|20261021|
 |[openwrt-bandix-plus](https://github.com/timsaya/openwrt-bandix-plus)|timsaya|Bandix Plus 多网口核心|multi|20261021|
 |[openwrt-daede](https://github.com/kankankankankankan/openwrt-daede)|kenzok8|dae/daed eBPF 透明代理 + LuCI 管理|single|20261212|
